@@ -933,13 +933,13 @@
     renderLogin();
   };
 
-  A.lgForgot = () => openModal(`<div class="pad"><div class="row between"><b style="font-size:17px">Forgot your password?</b><button class="icon-btn" data-act="closeModal">${ic('x')}</button></div><p class="mut">Enter your email and we’ll send you a link to choose a new password.</p><label class="f">Email</label><input class="inp" type="email" id="fgEmail" value="${esc(($('#lgId')?.value || LG.id || '').trim())}" autocomplete="email"><div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn pri" data-act="peSendReset">Send reset link</button></div></div>`, 420);
+  A.lgForgot = () => openModal(`<div class="pad"><div class="row between"><b style="font-size:17px">Forgot your password?</b><button class="icon-btn" data-act="closeModal">${ic('x')}</button></div><p class="mut">Enter your email and we’ll send you a link to choose a new password. Your password is the same on all Proview sites.</p><label class="f">Email</label><input class="inp" type="email" id="fgEmail" value="${esc(($('#lgId')?.value || LG.id || '').trim())}" autocomplete="email"><div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn pri" data-act="peSendReset">Send reset link</button></div></div>`, 420);
   A.peSendReset = async () => {
     const email = $('#fgEmail').value.trim().toLowerCase();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return toast('Enter a valid email address', 'bad');
     const { error } = await O.sb.auth.resetPasswordForEmail(email, { redirectTo: HERE });
     if (error) return toast(friendly(error), 'bad');
-    A.closeModal(); LG.ok = `<b>Check your email.</b> If there’s an account for ${esc(email)}, we’ve sent a link to choose a new password.`; LG.err = ''; renderLogin();
+    A.closeModal(); LG.ok = `<b>Check your email.</b> If there’s an account for ${esc(email)}, we’ve sent a link to choose a new password. Your password is the same on all Proview sites.`; LG.err = ''; renderLogin();
   };
 
   // choosing / changing a password
